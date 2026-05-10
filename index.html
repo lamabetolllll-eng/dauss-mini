@@ -1,26 +1,1068 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+<!DOCTYPE html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Daus | Portofolio</title>
+<meta name="description" content="Portofolio pribadi Daus — Developer & Kreator Digital"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪶</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080a0c;
+  --bg2:#0d1014;
+  --bg3:#111519;
+  --surface:#161b20;
+  --surface2:#1e252c;
+  --border:#ffffff14;
+  --border2:#ffffff22;
+  --accent:#c8a96e;
+  --accent2:#8ab4c8;
+  --accent3:#b87fa0;
+  --text:#e8e0d5;
+  --text2:#a09888;
+  --text3:#6a6258;
+  --font-display:'Cormorant Garamond',serif;
+  --font-mono:'Space Mono',monospace;
+  --transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-display);
+  line-height:1.7;
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:var(--accent);color:#000}
 
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+/* CURSOR */
+#cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s;mix-blend-mode:exclusion}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .25s ease,width .25s,height .25s,border-color .2s;mix-blend-mode:exclusion}
+body:hover #cursor-ring.hover{width:52px;height:52px;border-color:var(--accent2)}
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+/* FEATHER CANVAS */
+#feather-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+/* LOADING SCREEN */
+#loader{
+  position:fixed;inset:0;background:#030506;z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.5rem;transition:opacity .8s ease, visibility .8s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-feather{font-size:4rem;animation:loaderFloat 2s ease-in-out infinite}
+.loader-text{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.25em;color:var(--accent);font-weight:300}
+.loader-sub{font-family:var(--font-mono);font-size:.7rem;color:var(--text3);letter-spacing:.15em;animation:blink 1.2s step-end infinite}
+.loader-bar{width:180px;height:1px;background:var(--border2);position:relative;overflow:hidden}
+.loader-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);animation:loadBar 2.2s ease forwards}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;
+  background:linear-gradient(180deg,#080a0cee 0%,transparent 100%);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid transparent;
+  transition:var(--transition);
+}
+nav.scrolled{border-bottom-color:var(--border);background:#080a0cdd}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  font-weight:600;
+  color:var(--accent);
+  letter-spacing:.08em;
+  text-decoration:none;
+  display:flex;align-items:center;gap:.5rem;
+}
+.nav-logo span{font-size:1.1rem;opacity:.7}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  color:var(--text2);
+  text-decoration:none;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  position:relative;
+  transition:color .25s;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s ease}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;gap:1rem;align-items:center}
+.btn-translate{
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--border2);color:var(--text2);
+  padding:.4rem .9rem;border-radius:2px;cursor:pointer;transition:var(--transition);
+}
+.btn-translate:hover{border-color:var(--accent2);color:var(--accent2)}
+.nav-mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.3rem}
+.nav-mobile-toggle span{display:block;width:22px;height:1px;background:var(--text2);transition:var(--transition)}
+
+/* HERO */
+#hero{
+  position:relative;z-index:1;
+  min-height:100vh;display:flex;align-items:center;
+  padding:6rem 3rem 4rem;
+  max-width:1200px;margin:0 auto;
+}
+.hero-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+.hero-text{animation:fadeUp .9s ease both;animation-delay:.3s}
+.hero-eyebrow{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.25em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:1.2rem;opacity:0;animation:fadeUp .7s ease .5s both;
+  display:flex;align-items:center;gap:.7rem;
+}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--accent)}
+h1.hero-name{
+  font-size:clamp(3.5rem,7vw,6.5rem);font-weight:300;line-height:1.05;
+  letter-spacing:-.02em;color:var(--text);margin-bottom:.5rem;
+  opacity:0;animation:fadeUp .9s ease .6s both;
+}
+h1.hero-name em{font-style:italic;color:var(--accent)}
+.hero-title{
+  font-family:var(--font-mono);font-size:.8rem;color:var(--text3);
+  letter-spacing:.15em;margin-bottom:1.8rem;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s ease .75s both;
+}
+.hero-desc{
+  font-size:1.05rem;color:var(--text2);line-height:1.8;max-width:480px;
+  margin-bottom:2.5rem;font-weight:300;opacity:0;animation:fadeUp .8s ease .85s both;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease .95s both}
+.btn-primary{
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--accent);color:#0a0808;
+  padding:.8rem 2rem;border:none;cursor:pointer;transition:var(--transition);
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.btn-primary:hover{background:var(--text);transform:translateY(-2px)}
+.btn-outline{
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  background:transparent;color:var(--accent2);border:1px solid var(--accent2);
+  padding:.8rem 2rem;cursor:pointer;transition:var(--transition);
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-outline:hover{background:var(--accent2);color:#0a0c10;transform:translateY(-2px)}
+
+/* HERO IMAGE */
+.hero-image-wrap{
+  position:relative;opacity:0;animation:fadeIn 1.2s ease .8s both;
+  display:flex;justify-content:center;
+}
+.hero-img-frame{
+  position:relative;width:340px;height:400px;
+}
+.hero-img-frame::before{
+  content:'';position:absolute;top:-10px;left:-10px;right:10px;bottom:10px;
+  border:1px solid var(--accent);opacity:.4;z-index:0;
+  transition:var(--transition);
+}
+.hero-img-frame:hover::before{top:-16px;left:-16px;right:16px;bottom:16px;opacity:.7}
+.hero-img-frame::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,var(--bg) 100%);z-index:2;
+}
+.hero-photo{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:grayscale(.3) contrast(1.05);
+  transition:filter .4s;position:relative;z-index:1;
+  background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;font-size:6rem;
+}
+.hero-photo-placeholder{
+  width:100%;height:100%;background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;z-index:1;
+}
+.hero-float-badge{
+  position:absolute;bottom:-1rem;right:-1.5rem;z-index:10;
+  background:var(--surface);border:1px solid var(--border2);
+  padding:.8rem 1.2rem;
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;
+  color:var(--accent);text-transform:uppercase;
+}
+
+/* SECTION COMMON */
+section{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 3rem}
+.section-header{margin-bottom:4rem;text-align:center}
+.section-label{
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.25em;color:var(--accent);
+  text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.8rem;margin-bottom:1rem;
+}
+.section-label::before,.section-label::after{content:'';width:40px;height:1px;background:var(--accent);opacity:.5}
+h2.section-title{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:300;letter-spacing:-.01em;color:var(--text)}
+h2.section-title em{font-style:italic;color:var(--accent)}
+
+/* ABOUT */
+#about{padding:7rem 0}
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start}
+.about-img-wrap{position:relative}
+.about-img-inner{
+  width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:4rem;
+  position:relative;overflow:hidden;
+}
+.about-img-inner::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent)18 0%,transparent 60%)}
+.about-img-inner img{width:100%;height:100%;object-fit:cover}
+.about-deco{
+  position:absolute;bottom:-20px;right:-20px;width:80%;aspect-ratio:1;
+  border:1px solid var(--border2);z-index:-1;
+}
+.about-text h3{font-size:1.8rem;font-weight:300;color:var(--text);margin-bottom:1.2rem;letter-spacing:-.01em}
+.about-text h3 em{font-style:italic;color:var(--accent)}
+.about-desc{font-size:1rem;color:var(--text2);line-height:1.85;margin-bottom:2rem;font-weight:300}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem}
+.stat-item{text-align:center;padding:1.2rem;border:1px solid var(--border);background:var(--surface);transition:var(--transition)}
+.stat-item:hover{border-color:var(--accent);transform:translateY(-3px)}
+.stat-num{font-size:2rem;font-weight:600;color:var(--accent);font-family:var(--font-display);display:block;line-height:1}
+.stat-lbl{font-family:var(--font-mono);font-size:.62rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem;display:block}
+
+/* SKILLS */
+#skills{padding:7rem 0;background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.skill-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:1.8rem;transition:var(--transition);position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  transform:scaleX(0);transition:transform .4s ease;
+}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-4px);background:var(--surface2)}
+.skill-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.skill-name{font-size:1.1rem;font-weight:400;color:var(--text);margin-bottom:.5rem;letter-spacing:.02em}
+.skill-desc{font-size:.85rem;color:var(--text3);line-height:1.6;font-family:var(--font-mono)}
+.skill-level{display:flex;gap:4px;margin-top:1rem}
+.skill-dot{width:8px;height:8px;background:var(--border2);border-radius:50%;transition:background .3s}
+.skill-dot.fill{background:var(--accent)}
+
+/* CAROUSEL */
+#projects{padding:7rem 0}
+.carousel-wrap{position:relative;overflow:hidden;margin:0 -3rem}
+.carousel-track{display:flex;gap:2rem;padding:0 3rem;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.project-card{
+  flex:0 0 360px;background:var(--surface);border:1px solid var(--border);
+  overflow:hidden;transition:var(--transition);position:relative;
+}
+.project-card:hover{border-color:var(--accent);transform:translateY(-6px)}
+.project-card:hover .project-overlay{opacity:1}
+.project-thumb{
+  height:220px;background:linear-gradient(135deg,var(--surface2),var(--bg3));
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+  position:relative;overflow:hidden;
+}
+.project-thumb img{width:100%;height:100%;object-fit:cover}
+.project-overlay{
+  position:absolute;inset:0;background:#0008;
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  opacity:0;transition:opacity .3s;
+}
+.project-overlay a{
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;
+  background:var(--accent);color:#000;padding:.5rem 1rem;text-decoration:none;
+  text-transform:uppercase;transition:var(--transition);
+}
+.project-overlay a:hover{background:var(--text)}
+.project-body{padding:1.5rem}
+.project-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tag{
+  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--bg3);border:1px solid var(--border);color:var(--accent2);
+  padding:.2rem .6rem;
+}
+.project-title{font-size:1.2rem;font-weight:400;color:var(--text);margin-bottom:.5rem}
+.project-desc{font-size:.85rem;color:var(--text3);line-height:1.6;font-family:var(--font-mono)}
+.carousel-controls{display:flex;justify-content:center;gap:1rem;margin-top:2.5rem;align-items:center}
+.carousel-btn{
+  width:44px;height:44px;background:var(--surface);border:1px solid var(--border);
+  color:var(--text2);font-size:1.2rem;cursor:pointer;transition:var(--transition);
+  display:flex;align-items:center;justify-content:center;
+}
+.carousel-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05)}
+.carousel-dots{display:flex;gap:.5rem}
+.carousel-dot{width:6px;height:6px;background:var(--border2);border-radius:50%;cursor:pointer;transition:var(--transition)}
+.carousel-dot.active{background:var(--accent);width:20px;border-radius:3px}
+
+/* ACCORDION */
+#faq{padding:7rem 0;background:var(--bg2)}
+.accordion{max-width:780px;margin:0 auto}
+.accordion-item{border-bottom:1px solid var(--border);overflow:hidden}
+.accordion-header{
+  width:100%;background:none;border:none;text-align:left;
+  padding:1.5rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  transition:color .25s;
+}
+.accordion-header:hover{color:var(--accent)}
+.accordion-question{font-size:1.05rem;font-weight:300;color:var(--text);letter-spacing:.01em}
+.accordion-icon{
+  width:24px;height:24px;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--accent);flex-shrink:0;transition:transform .3s,border-color .25s;
+  font-family:var(--font-mono);
+}
+.accordion-item.open .accordion-icon{transform:rotate(45deg);border-color:var(--accent)}
+.accordion-body{
+  max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);
+}
+.accordion-body p{
+  font-size:.9rem;color:var(--text2);line-height:1.8;padding-bottom:1.5rem;
+  font-family:var(--font-mono);
+}
+
+/* CONTACT */
+#contact{padding:7rem 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.contact-info h3{font-size:2rem;font-weight:300;color:var(--text);margin-bottom:1rem;letter-spacing:-.01em}
+.contact-info h3 em{font-style:italic;color:var(--accent)}
+.contact-info p{font-size:.9rem;color:var(--text2);line-height:1.8;margin-bottom:2rem;font-family:var(--font-mono)}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;text-decoration:none;
+  padding:1rem 1.2rem;border:1px solid var(--border);background:var(--surface);
+  transition:var(--transition);color:var(--text2);
+}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(6px)}
+.contact-link-icon{font-size:1.2rem;width:28px}
+.contact-link-label{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.contact-link-value{font-size:.9rem;color:inherit}
+
+/* CONTACT FORM */
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.form-input,.form-textarea{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-mono);font-size:.85rem;
+  padding:.9rem 1rem;resize:none;outline:none;transition:var(--transition);
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--accent);background:var(--surface2)}
+.form-textarea{height:130px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+#form-status{font-family:var(--font-mono);font-size:.75rem;padding:.6rem 1rem;display:none;border-radius:0}
+#form-status.success{background:rgba(138,180,200,.12);border:1px solid var(--accent2);color:var(--accent2);display:block}
+#form-status.error{background:rgba(200,90,80,.12);border:1px solid #c85a50;color:#c85a50;display:block}
+
+/* FOOTER */
+footer{
+  background:var(--bg3);border-top:1px solid var(--border);
+  padding:3rem;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+}
+.footer-logo{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:600;
+  color:var(--accent);letter-spacing:.05em;
+  display:flex;align-items:center;gap:.4rem;
+}
+.footer-tagline{font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.1em;margin-top:.2rem}
+.footer-nav{display:flex;gap:2rem;list-style:none}
+.footer-nav a{font-family:var(--font-mono);font-size:.65rem;color:var(--text3);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .25s}
+.footer-nav a:hover{color:var(--accent)}
+.footer-copy{font-family:var(--font-mono);font-size:.62rem;color:var(--text3);text-align:center;margin-top:1.5rem;letter-spacing:.1em}
+
+/* SCROLL INDICATOR */
+.scroll-indicator{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeIn 1s ease 1.8s both;
+}
+.scroll-indicator span{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;color:var(--text3);text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(180deg,var(--accent),transparent);animation:scrollPulse 1.5s ease infinite}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* BACK TO TOP */
+#back-top{
+  position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text2);cursor:pointer;font-size:1rem;z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:var(--transition);
+}
+#back-top.show{opacity:1;visibility:visible}
+#back-top:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+@keyframes loadBar{from{left:-100%}to{left:0}}
+@keyframes loaderFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes scrollPulse{0%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.5)}}
+@keyframes featherFloat{0%{transform:translateY(-60px) rotate(var(--r)) translateX(0);opacity:0}10%{opacity:.9}85%{opacity:.7}100%{transform:translateY(calc(100vh + 60px)) rotate(calc(var(--r) + 40deg)) translateX(var(--dx));opacity:0}}
+
+/* MOBILE NAV */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--bg3);flex-direction:column;justify-content:center;padding:3rem 2rem;gap:2rem;transition:right .4s ease;border-left:1px solid var(--border)}
+  .nav-links.open{right:0}
+  .nav-mobile-toggle{display:flex}
+  .hero-content{grid-template-columns:1fr;gap:3rem}
+  .hero-image-wrap{order:-1}
+  .hero-img-frame{width:260px;height:300px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .container{padding:0 1.5rem}
+  .about-stats{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .form-row{grid-template-columns:1fr}
+  .carousel-wrap{margin:0 -1.5rem}
+  .carousel-track{padding:0 1.5rem}
+  .project-card{flex:0 0 300px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-nav{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:560px){
+  .skills-grid{grid-template-columns:1fr}
+  h1.hero-name{font-size:3rem}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  #hero{padding:5rem 1.5rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- FEATHER CANVAS -->
+<canvas id="feather-canvas"></canvas>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-feather">🪶</div>
+  <div class="loader-text">MUHAMMAD NUR FIRDAUS</div>
+  <div class="loader-bar"></div>
+  <div class="loader-sub">memuat portofolio...</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo"><span>🪶</span> Daus</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-id="nav-about">Tentang</a></li>
+    <li><a href="#skills" data-id="nav-skills">Keahlian</a></li>
+    <li><a href="#projects" data-id="nav-projects">Proyek</a></li>
+    <li><a href="#faq" data-id="nav-faq">FAQ</a></li>
+    <li><a href="#contact" data-id="nav-contact">Kontak</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-translate" id="translateBtn">🌐 EN</button>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow" data-id="hero-eyebrow">Selamat Datang di Portofolio Saya</div>
+      <h1 class="hero-name">Da<em>us</em><br/></h1>
+      <div class="hero-title" data-id="hero-title">Developer &amp; Kreator Digital</div>
+      <p class="hero-desc" data-id="hero-desc">Membangun pengalaman digital yang memukau dengan kode yang bersih, desain yang intentional, dan semangat yang tak pernah padam.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary" data-id="btn-work">Lihat Karya →</a>
+        <a href="#contact" class="btn-outline" data-id="btn-contact">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="hero-img-frame">
+  <img src="daus.jpeg" alt="Muhammad Nur Firdaus" class="hero-photo">
+  <div class="hero-float-badge" data-id="hero-badge">📍 Banda aceh, Aceh</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span data-id="scroll-hint">Gulir ke bawah</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-id="about-label">Tentang Saya</div>
+      <h2 class="section-title">Siapa <em>Saya?</em></h2>
+    </div>
+    <div class="about-grid">
+  
+      </div>
+      <div class="about-text reveal-right">
+        <h3>Developer dengan <em>jiwa seni</em></h3>
+        <p class="about-desc" data-id="about-desc1">Halo! Saya Daus, seorang developer dan kreator digital berbasis di Banda Aceh, Aceh. Saya memiliki passion mendalam dalam membangun antarmuka web yang tidak hanya fungsional, tetapi juga estetis dan berkesan.</p>
+        <p class="about-desc" data-id="about-desc2">Perjalanan saya dimulai dari rasa ingin tahu tentang bagaimana internet bekerja, dan kini telah berkembang menjadi keahlian dalam React, Supabase, Python, dan berbagai teknologi modern lainnya.</p>
+        <div class="about-stats">
+          <div class="stat-item reveal">
+            <span class="stat-num">3+</span>
+            <span class="stat-lbl" data-id="stat-year">Tahun Belajar</span>
+          </div>
+          <div class="stat-item reveal">
+            <span class="stat-num">15+</span>
+            <span class="stat-lbl" data-id="stat-project">Proyek Selesai</span>
+          </div>
+          <div class="stat-item reveal">
+            <span class="stat-num">∞</span>
+            <span class="stat-lbl" data-id="stat-passion">Semangat Belajar</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn-outline" style="align-self:flex-start" data-id="btn-about-contact">Mari Berkolaborasi →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-id="skills-label">Keahlian</div>
+      <h2 class="section-title">Apa yang <em>Saya Bisa?</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="skill-icon">⚛️</span>
+        <div class="skill-name">React &amp; Vite</div>
+        <div class="skill-desc">Membangun SPA modern dengan component-based architecture dan tooling yang cepat.</div>
+        <div class="skill-level">
+          <div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Scripting, otomasi, dan aplikasi data dengan Python yang bersih dan terstruktur.</div>
+        <div class="skill-level">
+          <div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🗄️</span>
+        <div class="skill-name">Supabase</div>
+        <div class="skill-desc">Backend-as-a-service dengan PostgreSQL, auth, dan realtime subscriptions.</div>
+        <div class="skill-level">
+          <div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-name">UI/UX Design</div>
+        <div class="skill-desc">Merancang antarmuka yang intuitif dengan perhatian penuh pada detail visual.</div>
+        <div class="skill-level">
+          <div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">☁️</span>
+        <div class="skill-name">Vercel &amp; Deploy</div>
+        <div class="skill-desc">Deploy aplikasi dengan cepat menggunakan CI/CD pipeline dan edge network global.</div>
+        <div class="skill-level">
+          <div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">📱</span>
+        <div class="skill-name">Responsive Design</div>
+        <div class="skill-desc">Website yang terlihat sempurna di semua ukuran layar, dari mobile hingga desktop.</div>
+        <div class="skill-level">
+          <div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div><div class="skill-dot fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS CAROUSEL -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-id="projects-label">Proyek &amp; Karya</div>
+      <h2 class="section-title">Yang Pernah <em>Saya Buat</em></h2>
+    </div>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="project-card">
+        <div class="project-thumb">🌐</div>
+        <div class="project-overlay">
+          <a href="#" target="_blank" data-id="proj-demo">Demo</a>
+          <a href="#" target="_blank" data-id="proj-code">Kode</a>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Supabase</span><span class="tag">Vercel</span></div>
+          <div class="project-title">Student Portfolio Platform</div>
+          <div class="project-desc">Platform portofolio siswa dengan autentikasi, manajemen data, dan deploy otomatis.</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">💰</div>
+        <div class="project-overlay">
+          <a href="#" target="_blank" data-id="proj-demo">Demo</a>
+          <a href="#" target="_blank" data-id="proj-code">Kode</a>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">CLI</span></div>
+          <div class="project-title">Aplikasi Manajemen Keuangan</div>
+          <div class="project-desc">CLI app untuk mencatat pemasukan, pengeluaran, dan laporan keuangan dengan Python.</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">🎌</div>
+        <div class="project-overlay">
+          <a href="#" target="_blank" data-id="proj-demo">Demo</a>
+          <a href="#" target="_blank" data-id="proj-code">Kode</a>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          <div class="project-title">Sengoku Japan Portfolio</div>
+          <div class="project-desc">Single-file HTML portfolio dengan tema estetika Jepang kuno dan animasi khusus.</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">✅</div>
+        <div class="project-overlay">
+          <a href="#" target="_blank" data-id="proj-demo">Demo</a>
+          <a href="#" target="_blank" data-id="proj-code">Kode</a>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Widget</span></div>
+          <div class="project-title">Assignment Checklist Widget</div>
+          <div class="project-desc">Widget interaktif untuk tracking tugas siswa dengan progress bar dan animasi.</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">🌿</div>
+        <div class="project-overlay">
+          <a href="#" target="_blank" data-id="proj-demo">Demo</a>
+          <a href="#" target="_blank" data-id="proj-code">Kode</a>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Biologi</span><span class="tag">Riset</span></div>
+          <div class="project-title">Bioteknologi Tanaman Transgenik</div>
+          <div class="project-desc">Riset dan presentasi rekayasa genetik kelapa sawit untuk meningkatkan resistensi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" id="prevBtn">←</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <button class="carousel-btn" id="nextBtn">→</button>
+  </div>
+</section>
+
+<!-- ACCORDION / FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-id="faq-label">FAQ</div>
+      <h2 class="section-title">Pertanyaan yang <em>Sering Ditanya</em></h2>
+    </div>
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span class="accordion-question" data-id="faq-q1">Apa teknologi yang paling kamu kuasai?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p data-id="faq-a1">Saya paling nyaman dengan React + Vite untuk frontend, Supabase untuk backend, dan Python untuk scripting dan automasi. Untuk deployment, saya menggunakan Vercel karena kemudahan CI/CD-nya.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span class="accordion-question" data-id="faq-q2">Apakah kamu menerima proyek freelance?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p data-id="faq-a2">Ya! Saya terbuka untuk proyek freelance, terutama untuk website, web app, dan automasi. Silakan hubungi saya melalui form kontak di bawah untuk berdiskusi lebih lanjut tentang kebutuhan proyek Anda.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span class="accordion-question" data-id="faq-q3">Berapa lama biasanya pengerjaan sebuah proyek?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p data-id="faq-a3">Tergantung kompleksitas proyek. Landing page sederhana bisa selesai dalam 3-5 hari. Web app dengan fitur lengkap biasanya membutuhkan 2-4 minggu. Saya selalu berusaha memberikan estimasi yang realistis di awal diskusi.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span class="accordion-question" data-id="faq-q4">Bagaimana proses kerja sama denganmu?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p data-id="faq-a4">Biasanya dimulai dengan diskusi kebutuhan → proposal & estimasi → pengerjaan bertahap dengan update berkala → review & revisi → delivery final. Saya mengutamakan komunikasi yang transparan di setiap tahap.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span class="accordion-question" data-id="faq-q5">Apakah kamu juga mengajar coding?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p data-id="faq-a5">Ya, saya juga memfasilitasi kelas web coding yang mencakup React, Vite, Supabase, dan deployment ke Vercel. Saya percaya bahwa berbagi ilmu adalah cara terbaik untuk tumbuh bersama.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-id="contact-label">Hubungi Saya</div>
+      <h2 class="section-title">Mari <em>Terhubung</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Punya ide? <em>Ceritakan padaku.</em></h3>
+        <p data-id="contact-desc">Apakah itu proyek baru, kolaborasi, atau sekadar ingin berkenalan — kotak masukku selalu terbuka. Saya akan berusaha membalas secepat mungkin!</p>
+        <div class="contact-links">
+          <a href="mailto:mnurfirdaus@email.com" target="_blank" class="contact-link">
+            <span class="contact-link-icon">📧</span>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">daus@email.com</div>
+            </div>
+          </a>
+          <a href="https://github.com/daus" target="_blank" class="contact-link">
+            <span class="contact-link-icon">🐙</span>
+            <div>
+              <div class="contact-link-label">GitHub</div>
+              <div class="contact-link-value">github.com/Daus</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/Daus" target="_blank" class="contact-link">
+            <span class="contact-link-icon">💼</span>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/Daus</div>
+            </div>
+          </a>
+          <a href="https://instagram.com/Daus" target="_blank" class="contact-link">
+            <span class="contact-link-icon">📸</span>
+            <div>
+              <div class="contact-link-label">Instagram</div>
+              <div class="contact-link-value">@Daus</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" data-id="form-name">Nama</label>
+              <input type="text" class="form-input" id="inputName" placeholder="Nama kamu"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-id="form-email">Email</label>
+              <input type="email" class="form-input" id="inputEmail" placeholder="email@kamu.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-id="form-subject">Subjek</label>
+            <input type="text" class="form-input" id="inputSubject" placeholder="Topik pesan"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-id="form-message">Pesan</label>
+            <textarea class="form-textarea" id="inputMessage" placeholder="Ceritakan proyek atau ide kamu..."></textarea>
+          </div>
+          <div id="form-status"></div>
+          <button class="btn-primary" id="sendBtn" data-id="btn-send" style="align-self:flex-start">Kirim Pesan →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">🪶 Daus</div>
+      <div class="footer-tagline" data-id="footer-tagline">Membangun digital, satu baris kode</div>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#about" data-id="fnav-about">Tentang</a></li>
+      <li><a href="#skills" data-id="fnav-skills">Keahlian</a></li>
+      <li><a href="#projects" data-id="fnav-projects">Proyek</a></li>
+      <li><a href="#contact" data-id="fnav-contact">Kontak</a></li>
+    </ul>
+  </div>
+  <p class="footer-copy" data-id="footer-copy">© 2025 Daus. Dibuat dengan ☕ dan 🪶 di Banda Aceh, Aceh.</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Kembali ke atas">↑</button>
+
+<script>
+// ── FEATHER CANVAS ──
+const canvas = document.getElementById('feather-canvas');
+const ctx = canvas.getContext('2d');
+let feathers = [];
+let W, H;
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();
+window.addEventListener('resize',resize);
+
+function createFeather(){
+  const x = Math.random()*W;
+  const size = 18+Math.random()*28;
+  const dur = 7000+Math.random()*12000;
+  const rot = -60+Math.random()*120;
+  const dx = -80+Math.random()*160;
+  const opacity = .25+Math.random()*.5;
+  const curve = .4+Math.random()*.8;
+  return {x,y:-60,size,dur,rot,dx,opacity,curve,startTime:Date.now(),phase:Math.random()*Math.PI*2};
+}
+
+function drawFeather(cx,cy,size,rot,opacity,curve,phase,progress){
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate((rot+Math.sin(phase+progress*Math.PI*2)*15)*Math.PI/180);
+  ctx.globalAlpha=opacity;
+  ctx.strokeStyle='#c8a96e';
+  ctx.lineWidth=.8+curve*.4;
+  ctx.lineCap='round';
+  // Spine
+  ctx.beginPath();
+  ctx.moveTo(0,size*.5);
+  ctx.bezierCurveTo(curve*6,size*.15,curve*4,-size*.2,0,-size*.5);
+  ctx.stroke();
+  // Barbs
+  const count=10;
+  for(let i=0;i<count;i++){
+    const t=i/count;
+    const px=curve*4*t*(1-t)*2;
+    const py=size*.5-t*size;
+    const spread=(size*.35)*(1-Math.abs(t-.4)*.8);
+    ctx.globalAlpha=opacity*.6;
+    ctx.beginPath();
+    ctx.moveTo(px,py);
+    ctx.lineTo(px+spread*(1-t*.4),py-spread*.3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(px,py);
+    ctx.lineTo(px-spread*.85*(1-t*.4),py-spread*.25);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function animateFeathers(){
+  ctx.clearRect(0,0,W,H);
+  const now=Date.now();
+  feathers=feathers.filter(f=>{
+    const elapsed=now-f.startTime;
+    const prog=elapsed/f.dur;
+    if(prog>1)return false;
+    const ease=prog<.1?prog/.1:prog>.85?(1-prog)/.15:1;
+    const y=f.y+(H+120)*prog;
+    const x=f.x+f.dx*prog;
+    drawFeather(x,y,f.size,f.rot,f.opacity*ease,f.curve,f.phase,prog);
+    return true;
+  });
+  if(feathers.length<22&&Math.random()<.04)feathers.push(createFeather());
+  requestAnimationFrame(animateFeathers);
+}
+// Pre-spawn some feathers
+for(let i=0;i<12;i++){const f=createFeather();f.startTime=Date.now()-Math.random()*f.dur;feathers.push(f)}
+animateFeathers();
+
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hidden');
+  },2400);
+});
+
+// ── CURSOR ──
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function ringAnim(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ringAnim)}
+ringAnim();
+document.querySelectorAll('a,button,.skill-card,.project-card,.accordion-header').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+// ── NAVBAR SCROLL ──
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+  document.getElementById('back-top').classList.toggle('show',window.scrollY>400);
+});
+
+// ── MOBILE NAV ──
+const toggle=document.getElementById('mobileToggle');
+const navLinks=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// ── BACK TO TOP ──
+document.getElementById('back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+
+// ── CAROUSEL ──
+const track=document.getElementById('carouselTrack');
+const cards=track.children;
+const dotsWrap=document.getElementById('carouselDots');
+let currentSlide=0;
+const visibleCount=()=>window.innerWidth<=560?1:window.innerWidth<=900?2:3;
+const totalSlides=()=>Math.max(1,cards.length-visibleCount()+1);
+
+function buildDots(){
+  dotsWrap.innerHTML='';
+  for(let i=0;i<totalSlides();i++){
+    const d=document.createElement('div');
+    d.className='carousel-dot'+(i===currentSlide?' active':'');
+    d.addEventListener('click',()=>goTo(i));
+    dotsWrap.appendChild(d);
+  }
+}
+function goTo(idx){
+  currentSlide=Math.max(0,Math.min(idx,totalSlides()-1));
+  const gap=32;
+  const cardW=cards[0]?cards[0].offsetWidth+gap:392;
+  track.style.transform=`translateX(-${currentSlide*cardW}px)`;
+  document.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===currentSlide));
+}
+document.getElementById('prevBtn').addEventListener('click',()=>goTo(currentSlide-1));
+document.getElementById('nextBtn').addEventListener('click',()=>goTo(currentSlide+1));
+buildDots();
+window.addEventListener('resize',()=>{buildDots();goTo(0)});
+
+// ── ACCORDION ──
+document.querySelectorAll('.accordion-header').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const body=item.querySelector('.accordion-body');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.accordion-item').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.accordion-body').style.maxHeight='0';
+    });
+    if(!wasOpen){
+      item.classList.add('open');
+      body.style.maxHeight=body.scrollHeight+'px';
+    }
+  });
+});
+
+// ── CONTACT FORM (direct email via mailto) ──
+document.getElementById('sendBtn').addEventListener('click',()=>{
+  const name=document.getElementById('inputName').value.trim();
+  const email=document.getElementById('inputEmail').value.trim();
+  const subject=document.getElementById('inputSubject').value.trim();
+  const message=document.getElementById('inputMessage').value.trim();
+  const status=document.getElementById('form-status');
+  if(!name||!email||!message){
+    status.textContent=isEN?'Please fill in all required fields.':'Mohon isi semua kolom yang diperlukan.';
+    status.className='error';return;
+  }
+  const body=`Halo Daus,%0A%0ANama: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0A%0APesan:%0A${encodeURIComponent(message)}`;
+  const mailto=`mailto:Daus@email.com?subject=${encodeURIComponent(subject||'Pesan dari Portofolio')}&body=${body}`;
+  window.open(mailto,'_blank');
+  status.textContent=isEN?'Opening your email client...':'Membuka email client kamu...';
+  status.className='success';
+  setTimeout(()=>{status.className='';status.textContent=''},4000);
+});
+
+// ── TRANSLATE ──
+let isEN=false;
+const translations={
+  'nav-about':['Tentang','About'],
+  'nav-skills':['Keahlian','Skills'],
+  'nav-projects':['Proyek','Projects'],
+  'nav-faq':['FAQ','FAQ'],
+  'nav-contact':['Kontak','Contact'],
+  'hero-eyebrow':['Selamat Datang di Portofolio Saya','Welcome to My Portfolio'],
+  'hero-title':['Developer & Kreator Digital','Developer & Digital Creator'],
+  'hero-desc':['Membangun pengalaman digital yang memukau dengan kode yang bersih, desain yang intentional, dan semangat yang tak pernah padam.','Building stunning digital experiences with clean code, intentional design, and endless passion.'],
+  'btn-work':['Lihat Karya →','See My Work →'],
+  'btn-contact':['Hubungi Saya','Contact Me'],
+  'hero-badge':['📍 Banda Aceh, Aceh','📍 Banda Aceh, Aceh'],
+  'scroll-hint':['Gulir ke bawah','Scroll down'],
+  'about-label':['Tentang Saya','About Me'],
+  'about-desc1':['Halo! Saya Daus, seorang developer dan kreator digital berbasis di Banda Aceh, Aceh. Saya memiliki passion mendalam dalam membangun antarmuka web yang tidak hanya fungsional, tetapi juga estetis dan berkesan.','Hello! I\'m Daus, a developer and digital creator based in Banda Aceh, Aceh. I have a deep passion for building web interfaces that are not only functional but also aesthetic and memorable.'],
+  'about-desc2':['Perjalanan saya dimulai dari rasa ingin tahu tentang bagaimana internet bekerja, dan kini telah berkembang menjadi keahlian dalam React, Supabase, Python, dan berbagai teknologi modern lainnya.','My journey started from curiosity about how the internet works, and has grown into expertise in React, Supabase, Python, and various modern technologies.'],
+  'stat-year':['Tahun Belajar','Years Learning'],
+  'stat-project':['Proyek Selesai','Projects Done'],
+  'stat-passion':['Semangat Belajar','Passion to Learn'],
+  'btn-about-contact':['Mari Berkolaborasi →','Let\'s Collaborate →'],
+  'skills-label':['Keahlian','Skills'],
+  'projects-label':['Proyek & Karya','Projects & Works'],
+  'proj-demo':['Demo','Demo'],
+  'proj-code':['Kode','Code'],
+  'faq-label':['FAQ','FAQ'],
+  'faq-q1':['Apa teknologi yang paling kamu kuasai?','What technology do you know best?'],
+  'faq-a1':['Saya paling nyaman dengan React + Vite untuk frontend, Supabase untuk backend, dan Python untuk scripting dan automasi. Untuk deployment, saya menggunakan Vercel karena kemudahan CI/CD-nya.','I\'m most comfortable with React + Vite for frontend, Supabase for backend, and Python for scripting and automation. For deployment, I use Vercel for its easy CI/CD.'],
+  'faq-q2':['Apakah kamu menerima proyek freelance?','Do you take freelance projects?'],
+  'faq-a2':['Ya! Saya terbuka untuk proyek freelance, terutama untuk website, web app, dan automasi. Silakan hubungi saya melalui form kontak di bawah untuk berdiskusi lebih lanjut.','Yes! I\'m open to freelance projects, especially websites, web apps, and automation. Feel free to reach out via the contact form below.'],
+  'faq-q3':['Berapa lama biasanya pengerjaan sebuah proyek?','How long does a project usually take?'],
+  'faq-a3':['Tergantung kompleksitas. Landing page sederhana bisa selesai 3-5 hari. Web app lengkap biasanya 2-4 minggu. Saya selalu memberikan estimasi realistis di awal.','Depends on complexity. A simple landing page can take 3-5 days. A full web app usually takes 2-4 weeks. I always give realistic estimates upfront.'],
+  'faq-q4':['Bagaimana proses kerja sama denganmu?','What\'s your collaboration process?'],
+  'faq-a4':['Dimulai dengan diskusi kebutuhan → proposal & estimasi → pengerjaan bertahap dengan update berkala → review & revisi → delivery final. Komunikasi transparan di setiap tahap.','Starts with requirement discussion → proposal & estimate → phased development with regular updates → review & revision → final delivery. Transparent communication at every stage.'],
+  'faq-q5':['Apakah kamu juga mengajar coding?','Do you also teach coding?'],
+  'faq-a5':['Ya, saya memfasilitasi kelas web coding yang mencakup React, Vite, Supabase, dan Vercel. Berbagi ilmu adalah cara terbaik untuk tumbuh bersama.','Yes, I facilitate web coding classes covering React, Vite, Supabase, and Vercel. Sharing knowledge is the best way to grow together.'],
+  'contact-label':['Hubungi Saya','Contact Me'],
+  'contact-desc':['Apakah itu proyek baru, kolaborasi, atau sekadar ingin berkenalan — kotak masukku selalu terbuka. Saya akan berusaha membalas secepat mungkin!','Whether it\'s a new project, collaboration, or just getting to know each other — my inbox is always open. I\'ll try to reply as soon as possible!'],
+  'form-name':['Nama','Name'],
+  'form-email':['Email','Email'],
+  'form-subject':['Subjek','Subject'],
+  'form-message':['Pesan','Message'],
+  'btn-send':['Kirim Pesan →','Send Message →'],
+  'footer-tagline':['Membangun digital, satu baris kode','Building digital, one line at a time'],
+  'footer-copy':['© 2025 Daus. Dibuat dengan ☕ dan 🪶 di Banda Aceh, Aceh.','© 2025 Daus. Made with ☕ and 🪶 in Banda Aceh, Aceh.'],
+  'fnav-about':['Tentang','About'],
+  'fnav-skills':['Keahlian','Skills'],
+  'fnav-projects':['Proyek','Projects'],
+  'fnav-contact':['Kontak','Contact'],
+};
+
+const translateBtn=document.getElementById('translateBtn');
+translateBtn.addEventListener('click',()=>{
+  isEN=!isEN;
+  translateBtn.textContent=isEN?'🌐 ID':'🌐 EN';
+  document.documentElement.lang=isEN?'en':'id';
+  Object.entries(translations).forEach(([id,texts])=>{
+    document.querySelectorAll(`[data-id="${id}"]`).forEach(el=>{
+      el.textContent=texts[isEN?1:0];
+    });
+  });
+});
+</script>
+</body>
 </html>
